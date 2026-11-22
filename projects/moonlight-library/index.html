@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#151838">
+<meta name="description" content="月光图书馆：闭馆后被留在图书馆里，和黑猫墨墨一起解开老馆长留下的谜题，找到藏起来的星星书。点击探索、收集物品、组合道具的解谜冒险。">
+<title>月光图书馆 · 星星书的秘密</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
+<style>
+  :root {
+    --bg: #151838; --panel: #22264f; --panel2: #2c3163; --ink: #f3efff; --soft: #b5b0d8; --gold: #ffd98a; --gold-d: #d9a441;
+    --pink: #f6a6c1; --line: #3d4380; --paper: #fffaf0; --paper-ink: #4a3a2e; --r: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { min-height: 100%; }
+  body {
+    background: radial-gradient(circle at 20% 0%, #2b2f6b 0, transparent 50%), radial-gradient(circle at 90% 100%, #3a2a5c 0, transparent 50%), var(--bg);
+    color: var(--ink); font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif; font-size: 15px; line-height: 1.6;
+    min-height: 100vh; user-select: none; -webkit-user-select: none;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; border: none; background: none; }
+  .screen { display: none; min-height: 100vh; padding: 16px; animation: fade .4s ease; }
+  .screen.active { display: block; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+  .btn { background: var(--panel2); border: 2px solid var(--line); border-radius: 999px; padding: 9px 20px; font-weight: 600; box-shadow: 0 3px 0 #11132e; transition: transform .1s; }
+  .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #11132e; }
+  .btn.primary { background: linear-gradient(180deg, #ffe2a0, #f2b85b); border-color: var(--gold-d); color: #4a2f10; box-shadow: 0 3px 0 #a8731f; }
+  .btn.small { padding: 5px 13px; font-size: 13px; }
+  .icon-btn { min-width: 40px; height: 40px; padding: 0 10px; border-radius: 999px; background: var(--panel2); border: 2px solid var(--line); font-size: 15px; font-weight: 600; white-space: nowrap; }
+
+  /* 标题 */
+  #scr-title.active { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; }
+  .title-art { width: min(640px, 100%); border-radius: 22px; overflow: hidden; box-shadow: 0 16px 50px rgba(0,0,0,.45); }
+  .scene-svg { display: block; width: 100%; height: auto; }
+  .ext-sign { font-size: 18px; font-weight: 700; fill: #5a3d6b; text-anchor: middle; font-family: inherit; }
+  h1 { font-size: clamp(30px, 6vw, 46px); letter-spacing: 6px; color: var(--gold); text-shadow: 0 0 18px rgba(255, 217, 138, .45); }
+  .tagline { color: var(--soft); }
+  .menu { display: flex; flex-direction: column; gap: 10px; width: min(320px, 100%); }
+  .menu .btn.primary { font-size: 18px; padding: 13px; }
+  .title-foot { display: flex; gap: 12px; align-items: center; color: var(--soft); font-size: 13px; }
+
+  /* 信 */
+  #scr-story.active { display: flex; align-items: center; justify-content: center; }
+  .letter { width: min(560px, 100%); background: var(--paper); color: var(--paper-ink); border-radius: 18px; padding: 28px 26px 22px; box-shadow: 0 20px 60px rgba(0,0,0,.5); position: relative; }
+  .letter::before { content: "🌙"; position: absolute; top: -20px; right: 22px; font-size: 38px; }
+  .letter .from { color: #8a5a3a; font-weight: 700; margin-bottom: 10px; }
+  .letter p { font-size: 17px; min-height: 96px; }
+  .letter .actions { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
+  .dots { display: flex; gap: 6px; } .dots i { width: 8px; height: 8px; border-radius: 50%; background: #e6dccb; } .dots i.on { background: var(--gold-d); }
+  .name-input { width: 100%; margin-top: 12px; padding: 11px 14px; border-radius: 12px; border: 2px solid #e6dccb; font: inherit; font-size: 17px; text-align: center; color: var(--paper-ink); background: #fff; outline: none; user-select: text; -webkit-user-select: text; }
+  .name-input:focus { border-color: var(--gold-d); }
+
+  /* 游戏 */
+  .game-wrap { max-width: 1080px; margin: 0 auto; }
+  .topbar { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
+  .topbar .room { font-size: 19px; font-weight: 700; color: var(--gold); margin-right: auto; }
+  .pill { background: var(--panel); border: 2px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+  .scene-box { position: relative; border-radius: 18px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.45); background: #000; }
+  .hs { cursor: pointer; transition: filter .15s; }
+  .hs:hover { filter: brightness(1.18) drop-shadow(0 0 5px rgba(255, 230, 150, .9)); }
+  .reveal .hs { animation: glow .7s ease-in-out infinite alternate; }
+  @keyframes glow { to { filter: brightness(1.25) drop-shadow(0 0 6px #ffe27a) drop-shadow(0 0 14px #ffe27a); } }
+  .using .hs:hover { filter: brightness(1.2) drop-shadow(0 0 6px #9fe8ff); }
+  .using { cursor: crosshair; }
+  .clock-num { font-size: 12px; fill: #5a4040; text-anchor: middle; font-weight: 700; font-family: inherit; }
+  .dial { font-size: 13px; fill: #ffd98a; text-anchor: middle; font-family: monospace; }
+  .plaque { font-size: 15px; fill: #ffd98a; text-anchor: middle; font-weight: 700; font-family: inherit; }
+  .plaque-s { font-size: 12px; fill: #4a3026; text-anchor: middle; font-weight: 700; font-family: inherit; }
+  .twinkle { animation: tw 1.8s ease-in-out infinite; } @keyframes tw { 50% { opacity: .3; } }
+  .cat-tail { animation: tail 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: left bottom; } @keyframes tail { 50% { transform: rotate(-16deg); } }
+  .fish { animation: swim 5s ease-in-out infinite; } .fish.f2 { animation-duration: 6.5s; animation-direction: reverse; }
+  @keyframes swim { 50% { transform: translateX(30px); } }
+  .bubble { animation: bub 2.7s linear infinite; } @keyframes bub { from { transform: translateY(0); opacity: .9; } to { transform: translateY(-80px); opacity: 0; } }
+  .spin-h { animation: bob 1s ease-in-out infinite; } @keyframes bob { 50% { transform: translateY(-4px); } }
+  .nav { position: absolute; inset: auto 0 10px 0; pointer-events: none; }
+  .navbtn { pointer-events: auto; position: absolute; bottom: 0; background: rgba(20, 22, 56, .82); border: 2px solid var(--gold-d); color: var(--gold); border-radius: 999px; padding: 7px 16px; font-weight: 700; backdrop-filter: blur(4px); }
+  .navbtn.left { left: 10px; } .navbtn.right { right: 10px; }
+  .navbtn:hover { background: rgba(60, 50, 110, .9); }
+  .dialog { margin-top: 10px; background: var(--panel); border: 2px solid var(--line); border-radius: var(--r); padding: 12px 16px; min-height: 58px; display: flex; gap: 10px; align-items: baseline; }
+  .dialog.pulse { animation: pulse .35s ease; } @keyframes pulse { from { transform: translateY(3px); opacity: .5; } }
+  .dialog .who { color: var(--gold); font-weight: 700; white-space: nowrap; }
+  .dialog .who.cat { color: var(--pink); }
+  .dialog small { color: var(--soft); }
+  .dialog b { color: var(--gold); }
+  .inv { display: flex; gap: 8px; margin-top: 10px; align-items: center; flex-wrap: wrap; }
+  .slot-i { width: 74px; height: 74px; border-radius: 14px; background: var(--panel); border: 2px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; }
+  .slot-i small { font-size: 10.5px; color: var(--soft); line-height: 1.1; max-width: 68px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .slot-i.empty { opacity: .45; border-style: dashed; }
+  .slot-i.sel { border-color: #9fe8ff; box-shadow: 0 0 0 3px rgba(159, 232, 255, .35); background: #2a3a6b; transform: translateY(-3px); }
+  .slot-i.new { animation: newitem .9s ease 2; } @keyframes newitem { 50% { box-shadow: 0 0 0 6px rgba(255, 217, 138, .6); transform: scale(1.08); } }
+
+  /* 弹窗 */
+  .modal { position: fixed; inset: 0; background: rgba(8, 8, 25, .62); display: none; align-items: center; justify-content: center; z-index: 50; padding: 14px; }
+  .modal.show { display: flex; }
+  .modal-card { background: var(--panel); border: 2px solid var(--line); border-radius: 22px; width: min(520px, 100%); max-height: 92vh; overflow: auto; padding: 22px; box-shadow: 0 24px 70px rgba(0,0,0,.6); animation: fade .25s; }
+  .modal-card.shake { animation: shake .4s; } @keyframes shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+  .modal-card h2 { color: var(--gold); font-size: 20px; margin-bottom: 6px; }
+  .modal-card .sub { color: var(--soft); font-size: 14px; margin: 4px 0 10px; }
+  .modal-actions { display: flex; gap: 8px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+  .lid-text { background: #3a3260; border-radius: 12px; padding: 10px 14px; text-align: center; color: var(--gold); font-weight: 600; margin: 8px 0 12px; }
+  .paper { background: var(--paper); color: var(--paper-ink); border-radius: 10px; padding: 16px 18px; box-shadow: inset 0 0 0 1px #eadfca; }
+  .paper p + p { margin-top: 8px; }
+  .paper b { color: #b5562a; }
+  .paper.center { text-align: center; } .paper svg { display: block; margin: 4px auto 8px; max-width: 100%; }
+  .paper .sign { text-align: right; color: #8a7a6a; }
+  .wheels { display: flex; gap: 14px; justify-content: center; margin: 14px 0; }
+  .wheel { display: flex; flex-direction: column; align-items: center; background: #14162f; border-radius: 14px; padding: 6px; border: 2px solid var(--line); }
+  .wheel span { font-size: 40px; font-family: monospace; color: var(--gold); width: 54px; text-align: center; }
+  .wheel button { width: 54px; height: 38px; border-radius: 10px; background: var(--panel2); font-size: 18px; }
+  .books { display: flex; gap: 6px; justify-content: center; align-items: flex-end; margin: 16px 0; background: #3c2924; padding: 14px 12px 0; border-radius: 10px; border-bottom: 12px solid #7d5644; }
+  .book { width: 50px; height: 150px; border-radius: 4px 4px 0 0; border: 2px solid rgba(0,0,0,.25); position: relative; transition: transform .15s; }
+  .book span { position: absolute; top: 14px; left: 0; right: 0; text-align: center; font-weight: 700; color: rgba(0,0,0,.55); background: rgba(255,255,255,.45); }
+  .book.picked { transform: translateY(-16px); box-shadow: 0 0 0 3px #fff, 0 0 18px #fff; }
+  .slots { display: flex; gap: 10px; justify-content: center; margin: 6px 0; flex-wrap: wrap; }
+  .slot { width: 84px; height: 96px; border-radius: 14px; background: #fff6e0; color: #6a4a2a; border: 3px solid #c9a26a; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .slot .big { font-size: 40px; line-height: 1.1; } .slot small { font-size: 12px; font-weight: 700; }
+  .slot svg { background: #14162f; border-radius: 50%; }
+  .xylo { display: flex; gap: 8px; justify-content: center; align-items: center; margin: 14px 0 8px; padding: 12px; background: #b07a52; border-radius: 12px; }
+  .bar { width: 48px; border-radius: 10px; border: 2px solid rgba(0,0,0,.2); box-shadow: inset 0 -6px 0 rgba(0,0,0,.15); }
+  .bar.hit { animation: hit .25s ease; } @keyframes hit { 50% { transform: scale(.92); filter: brightness(1.3); } }
+  .played, .box-lights { display: flex; gap: 6px; justify-content: center; min-height: 24px; align-items: center; color: var(--soft); font-size: 13px; }
+  .played i, .box-lights i { width: 20px; height: 20px; border-radius: 50%; background: #3a3f70; display: inline-block; border: 2px solid rgba(255,255,255,.2); }
+  .box-lights i.on { box-shadow: 0 0 12px currentColor; border-color: #fff; }
+  .box-lights.big { margin: 18px 0; } .box-lights.big i { width: 30px; height: 30px; }
+  .box-row { display: flex; align-items: center; gap: 10px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
+  .star-board { width: 100%; max-width: 380px; display: block; margin: 0 auto; background: #121633; border-radius: 12px; border: 4px solid #8a6a4a; }
+  .star-hit { cursor: pointer; }
+  .tele-svg { width: 100%; max-width: 360px; display: block; margin: 6px auto; }
+  .dipper-svg { display: block; margin: 8px auto 0; max-width: 100%; }
+  .dip-label { font-size: 13px; fill: #ffe27a; font-family: inherit; }
+  .libcard { background: #f3e6c8; color: #4a3a2e; border-radius: 6px; padding: 14px; position: relative; font-size: 15px; }
+  .libcard.cardA { border-bottom: 4px dashed #b89a6a; } .libcard.cardB { border-top: 4px dashed #b89a6a; }
+  .lc-head { font-weight: 700; text-align: center; color: #8a5a3a; margin-bottom: 6px; }
+  .libcard table { width: 100%; border-collapse: collapse; }
+  .libcard th, .libcard td { border-bottom: 1px solid #d8c4a0; padding: 6px; text-align: left; }
+  .libcard .torn { color: #a89a80; text-align: center; font-size: 13px; }
+  .lc-stamp { position: absolute; right: 14px; bottom: 10px; color: #e8455c; border: 2px solid #e8455c; border-radius: 6px; padding: 0 6px; transform: rotate(-12deg); font-weight: 700; opacity: .8; }
+  .cat-talk { display: flex; gap: 12px; align-items: center; }
+  .cat-face { font-size: 44px; }
+  .cat-talk b { color: var(--pink); }
+  .hint-list, .clue-list { list-style: none; margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .hint-list li, .clue-list li { background: var(--panel2); border-radius: 12px; padding: 9px 12px; font-size: 14px; }
+  .hint-list b { color: var(--gold); margin-right: 6px; }
+  .clue-list li.muted { color: var(--soft); }
+  .clue-list .box-lights { justify-content: flex-start; margin-top: 6px; }
+  .moon-row { display: flex; gap: 8px; margin-top: 6px; } .moon-row svg { background: #14162f; border-radius: 50%; }
+  .bm-title { margin-top: 18px; color: var(--pink); font-size: 16px; }
+  .bookmark-card { background: var(--paper); color: var(--paper-ink); border-radius: 10px; padding: 18px 18px 18px 46px; position: relative; margin-top: 8px; }
+  .bm-ribbon { position: absolute; left: 14px; top: -6px; width: 18px; height: 60px; background: #e8455c; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); }
+  .book-glow { font-size: 60px; text-align: center; animation: bob 1.4s ease-in-out infinite; margin: 10px 0; }
+
+  /* 结局证书 */
+  #scr-end.active { display: flex; align-items: center; justify-content: center; }
+  .cert { width: min(560px, 100%); background: var(--paper); color: var(--paper-ink); border-radius: 18px; padding: 30px 26px; text-align: center; border: 6px double #c9a26a; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+  .cert .c-top { color: #8a5a3a; letter-spacing: 6px; font-weight: 700; }
+  .cert .c-name { font-size: 34px; font-weight: 800; color: #5a3d6b; margin: 10px 0 2px; }
+  .cert .c-title { font-size: 20px; color: #b5562a; font-weight: 700; }
+  .cert .c-stars { font-size: 32px; color: #e8a90c; letter-spacing: 6px; margin: 6px 0; }
+  .cert .c-wish { background: #f6ecd2; border-radius: 10px; padding: 10px; margin: 12px 0; font-size: 16px; }
+  .cert .c-stats { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; font-size: 14px; color: #7a6a5a; }
+  .cert .c-tip { margin-top: 10px; font-size: 14px; color: #8a7a6a; }
+  .cert .modal-actions .btn:not(.primary) { background: #fff; color: var(--paper-ink); border-color: #e6dccb; box-shadow: 0 3px 0 #e6dccb; }
+  .sparkle { position: fixed; top: -30px; font-size: 22px; pointer-events: none; z-index: 70; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(360deg); opacity: .6; } }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); background: #f3efff; color: #22264f; padding: 9px 18px; border-radius: 999px; font-size: 14px; font-weight: 600; opacity: 0; transition: .3s; z-index: 80; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translateX(-50%); }
+
+  @media (max-width: 640px) {
+    .screen { padding: 10px; }
+    .topbar .room { font-size: 16px; width: 100%; }
+    .icon-btn { height: 36px; min-width: 36px; font-size: 13px; padding: 0 8px; }
+    .navbtn { padding: 4px 10px; font-size: 13px; }
+    .nav { position: static; display: flex; gap: 8px; margin-top: 8px; pointer-events: auto; }
+    .nav:empty { display: none; }
+    .navbtn { position: static; }
+    .navbtn.right { margin-left: auto; }
+    .scene-box { overflow: visible; background: none; box-shadow: none; }
+    #scene { border-radius: 14px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+    .lbl { display: none; }
+    .topbar { gap: 6px; }
+    .inv { gap: 6px; }
+    .slot-i { width: calc((100% - 30px) / 6); height: 62px; } .slot-i svg { width: 30px; height: 30px; } .slot-i small { font-size: 9.5px; max-width: 52px; }
+    .book { width: 40px; height: 120px; }
+    .bar { width: 38px; }
+    .slot { width: 68px; height: 84px; } .slot .big { font-size: 32px; }
+    .dialog { font-size: 14px; flex-direction: column; gap: 2px; }
+  }
+</style>
+</head>
+<body>
+<section id="scr-title" class="screen active">
+  <div class="title-art" id="titleScene"></div>
+  <h1>月光图书馆</h1>
+  <p class="tagline" id="titleInfo"></p>
+  <div class="menu">
+    <button class="btn primary" id="btnStart">推开图书馆的门</button>
+    <button class="btn" id="btnRestart">从头再来</button>
+  </div>
+  <div class="title-foot"><button class="icon-btn" id="btnSoundT" title="声音">🔊</button><span>打开声音更好玩：有一个会唱歌的音乐盒</span></div>
+</section>
+
+<section id="scr-story" class="screen">
+  <div class="letter">
+    <div class="from" id="storyFrom"></div>
+    <p id="storyText"></p>
+    <div id="storyExtra"></div>
+    <div class="actions"><div class="dots" id="storyDots"></div><button class="btn primary" id="storyNext">下一页</button></div>
+  </div>
+</section>
+
+<section id="scr-game" class="screen">
+  <div class="game-wrap">
+    <div class="topbar">
+      <span class="room" id="roomName">阅览室</span>
+      <span class="pill">⏱ <span id="timer">0:00</span></span>
+      <span class="pill" title="书签">🔖 <span id="bmNum">0/6</span></span>
+      <button class="icon-btn" id="btnNote" title="线索本">📒<span class="lbl"> 线索本</span></button>
+      <button class="icon-btn" id="btnReveal" title="闪一下能点的地方">✨<span class="lbl"> 哪里能点</span></button>
+      <button class="icon-btn" id="btnCat" title="问墨墨">🐈‍⬛<span class="lbl"> 问墨墨</span></button>
+      <button class="icon-btn" id="btnSound" title="声音">🔊</button>
+      <button class="icon-btn" id="btnHome" title="回到门口">🏠</button>
+    </div>
+    <div class="scene-box"><div id="scene"></div><div class="nav" id="nav"></div></div>
+    <div class="dialog" id="dialog"></div>
+    <div class="inv" id="inv"></div>
+  </div>
+</section>
+
+<section id="scr-end" class="screen">
+  <div class="cert">
+    <div class="c-top">月 光 小 侦 探 证 书</div>
+    <div class="c-name" id="certName"></div>
+    <div class="c-title" id="certTitle"></div>
+    <div class="c-stars" id="certStars"></div>
+    <p>找到了老馆长藏起来的星星书，并在最后一页写下：</p>
+    <div class="c-wish" id="certWish"></div>
+    <div class="c-stats" id="certStats"></div>
+    <div class="c-tip" id="certTip"></div>
+    <div class="modal-actions"><button class="btn" id="btnEndHome">回到门口</button><button class="btn primary" id="btnAgain">再玩一次</button></div>
+  </div>
+</section>
+
+<div class="modal" id="modal"><div class="modal-card" id="modalCard"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="js/scenes.js"></script>
+<script src="js/puzzles.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
