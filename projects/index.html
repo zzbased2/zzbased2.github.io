@@ -136,9 +136,8 @@
         /* Project cards */
         .project-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             gap: 25px;
-            margin-bottom: 40px;
         }
 
         .project-card {
@@ -194,6 +193,88 @@
             border-radius: 15px;
             font-size: 0.8rem;
             font-weight: 500;
+        }
+
+        /* 分类 */
+        .cat-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .cat-btn {
+            background: white;
+            border: 2px solid #e6e2f3;
+            border-radius: 999px;
+            padding: 8px 16px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .cat-btn span {
+            display: inline-block;
+            min-width: 22px;
+            margin-left: 4px;
+            padding: 0 6px;
+            border-radius: 999px;
+            background: #f1eefb;
+            color: var(--text-light);
+            font-size: 0.8rem;
+        }
+
+        .cat-btn:hover { border-color: var(--primary); }
+
+        .cat-btn.on {
+            background: var(--project-gradient);
+            border-color: transparent;
+            color: white;
+        }
+
+        .cat-btn.on span { background: rgba(255,255,255,0.25); color: white; }
+
+        .cat-section { margin-bottom: 44px; }
+        .cat-section[hidden] { display: none; }
+
+        .cat-head {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .cat-icon { font-size: 2rem; }
+
+        .cat-head h2 {
+            font-size: 1.4rem;
+            color: var(--project-color);
+        }
+
+        .cat-count {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-light);
+            margin-left: 6px;
+        }
+
+        .cat-head p {
+            color: var(--text-light);
+            font-size: 0.92rem;
+        }
+
+        .cat-section .project-tag {
+            background: color-mix(in srgb, var(--project-color) 12%, white);
+            color: var(--project-color);
+        }
+
+        .cat-section .project-card:hover {
+            box-shadow: 0 20px 50px color-mix(in srgb, var(--project-color) 22%, transparent);
         }
 
         .empty-state {
@@ -279,281 +360,373 @@
     <header class="page-header">
         <div class="page-header-icon">🛠️</div>
         <h1>个人项目</h1>
-        <p class="subtitle">开源工具与技术实践</p>
+        <p class="subtitle">17 个原创小游戏，按玩法分成 5 类</p>
     </header>
 
     <main class="main-content">
 
-        <div class="project-grid">
-            <!-- Project 1: 数独游戏 -->
-            <div class="project-card">
-                <a href="./sudoku/">
-                    <div class="project-card-header">
-                        <span class="project-card-icon">🔢</span>
-                        <span class="project-card-name">数独游戏</span>
-                    </div>
-                    <p class="project-card-desc">经典数独益智游戏，支持多难度级别、智能提示、笔记功能和历史记录，适合锻炼逻辑思维能力。</p>
-                    <div class="project-tags">
-                        <span class="project-tag">HTML</span>
-                        <span class="project-tag">CSS</span>
-                        <span class="project-tag">JavaScript</span>
-                        <span class="project-tag">益智游戏</span>
-                    </div>
-                </a>
-            </div>
-
-            <!-- Project 3: 智力大闯关 -->
-            <div class="project-card">
-                <a href="./brain-teasers/">
-                    <div class="project-card-header">
-                        <span class="project-card-icon">🧠</span>
-                        <span class="project-card-name">智力大闯关</span>
-                    </div>
-                    <p class="project-card-desc">趣味脑筋急转弯闯关游戏，包含多套精选题库，涵盖逻辑推理、数学思维、脑筋急转弯等多种题型，适合亲子互动。</p>
-                    <div class="project-tags">
-                        <span class="project-tag">HTML</span>
-                        <span class="project-tag">JavaScript</span>
-                        <span class="project-tag">脑筋急转弯</span>
-                        <span class="project-tag">亲子教育</span>
-                    </div>
-                </a>
-            </div>
-
-            <div class="project-card">
-                <a href="./yuanxiao/">
-                    <div class="project-card-header">
-                        <span class="project-card-icon">🏮</span>
-                        <span class="project-card-name">元宵合合</span>
-                    </div>
-                    <p class="project-card-desc">灯会小锅里的合成游戏。用筷子放下元宵，相同口味碰到一起就变成下一味，连消加分；做出客人想吃的口味还有心意奖励，两颗桂花元宵相遇会开出一场圆满。</p>
-                    <div class="project-tags">
-                        <span class="project-tag">HTML5 Canvas</span>
-                        <span class="project-tag">Web Audio</span>
-                        <span class="project-tag">合成消除</span>
-                        <span class="project-tag">儿童游戏</span>
-                    </div>
-                </a>
-            </div>
-
-            <div class="project-card">
-                <a href="./fog-lighthouse/">
-                    <div class="project-card-header">
-                        <span class="project-card-icon">🗼</span>
-                        <span class="project-card-name">雾港灯塔</span>
-                    </div>
-                    <p class="project-card-desc">《月光图书馆》的进阶版。姑婆出海未归，灯塔的灯熄着。破解摩尔斯电码、凯撒密信、量油、天平、逻辑推理、彩色密码锁、镜子光路和海图方位共 8 道谜题，把光照向被雾困住的船。每局题目随机变化。</p>
-                    <div class="project-tags">
-                        <span class="project-tag">SVG</span>
-                        <span class="project-tag">高难度解谜</span>
-                        <span class="project-tag">逻辑推理</span>
-                        <span class="project-tag">密码破译</span>
-                    </div>
-                </a>
-            </div>
-
-            <div class="project-card">
-                <a href="./moonlight-library/">
-                    <div class="project-card-header">
-                        <span class="project-card-icon">🌙</span>
-                        <span class="project-card-name">月光图书馆</span>
-                    </div>
-                    <p class="project-card-desc">闭馆后被留在了图书馆！和黑猫墨墨一起穿过阅览室、绘本角和阁楼天文室，用放大镜、借书卡、木琴和望远镜解开老馆长的 6 道谜题，找到藏起来的星星书。</p>
-                    <div class="project-tags">
-                        <span class="project-tag">SVG</span>
-                        <span class="project-tag">点击解谜</span>
-                        <span class="project-tag">推理冒险</span>
-                        <span class="project-tag">儿童游戏</span>
-                    </div>
-                </a>
-            </div>
-
-            <div class="project-card">
-                <a href="./friday-weekly/">
-                    <div class="project-card-header">
-                        <span class="project-card-icon">📰</span>
-                        <span class="project-card-name">星期五周报</span>
-                    </div>
-                    <p class="project-card-desc">加入校报社当小记者！采访同学和街坊、出示证据追问线索，逐句核实稿子里的事实、观点和谣言，挑一个不夸张的标题，再把稿件拼成一整版报纸。四期报纸，四个谜团。</p>
-                    <div class="project-tags">
-                        <span class="project-tag">SVG</span>
-                        <span class="project-tag">调查推理</span>
-                        <span class="project-tag">媒介素养</span>
-                        <span class="project-tag">拼版解谜</span>
-                    </div>
-                </a>
-            </div>
-
-            <div class="project-card">
-                <a href="./cake-house/">
-                    <div class="project-card-header">
-                        <span class="project-card-icon">🎂</span>
-                        <span class="project-card-name">星期六蛋糕房</span>
-                    </div>
-                    <p class="project-card-desc">《星期天花店》的续作。姑姑去巴黎比赛，把蛋糕房交给你七天：从客人的话里推算人数和尺寸、找出过敏原、算甜度和蜡烛数字，守住预算，还要安排每天限量的鲜果。</p>
-                    <div class="project-tags">
-                        <span class="project-tag">SVG</span>
-                        <span class="project-tag">模拟经营</span>
-                        <span class="project-tag">推理计算</span>
-                        <span class="project-tag">儿童游戏</span>
-                    </div>
-                </a>
-            </div>
-
-            <div class="project-card">
-                <a href="./flower-shop/">
-                    <div class="project-card-header">
-                        <span class="project-card-icon">💐</span>
-                        <span class="project-card-name">星期天花店</span>
-                    </div>
-                    <p class="project-card-desc">外婆出门旅行，把花店交给你七天。读懂客人话里的心意，用花语扎一束"会说话"的花：控制预算、搭配颜色、挑包装纸和丝带。还有花语图鉴、小店装饰和自由花艺作品集。</p>
-                    <div class="project-tags">
-                        <span class="project-tag">SVG</span>
-                        <span class="project-tag">模拟经营</span>
-                        <span class="project-tag">花语推理</span>
-                        <span class="project-tag">儿童游戏</span>
-                    </div>
-                </a>
-            </div>
-
-            <div class="project-card">
-                <a href="./sky-bounce/">
-                    <div class="project-card-header">
-                        <span class="project-card-icon">☁️</span>
-                        <span class="project-card-name">云朵蹦蹦</span>
-                    </div>
-                    <p class="project-card-desc">治愈系竖版向上弹跳游戏！选一只软萌小动物踩着果冻云与泡泡云一路冲上晴空、晚霞、极光与银河，收集星糖解锁新伙伴，支持连击八音盒音效与触屏操作。</p>
-                    <div class="project-tags">
-                        <span class="project-tag">HTML5 Canvas</span>
-                        <span class="project-tag">Web Audio</span>
-                        <span class="project-tag">云端弹跳</span>
-                        <span class="project-tag">儿童游戏</span>
-                    </div>
-                </a>
-            </div>
-
-            <div class="project-card">
-                <a href="./starlight-adventure/">
-                    <div class="project-card-header">
-                        <span class="project-card-icon">✨</span>
-                        <span class="project-card-name">星光冒险</span>
-                    </div>
-                    <p class="project-card-desc">冒险跳跳的全新版。露娜在六座关卡里跳跃、二段跳、冲刺和墙跳，踩扁圆圆，把星星送回家。有灯笼存档、音乐和触屏按键。</p>
-                    <div class="project-tags">
-                        <span class="project-tag">HTML5 Canvas</span>
-                        <span class="project-tag">JavaScript</span>
-                        <span class="project-tag">平台跳跃</span>
-                        <span class="project-tag">儿童游戏</span>
-                    </div>
-                </a>
-            </div>
-
-            <!-- Project 4: 冒险跳跳 -->
-            <div class="project-card">
-                <a href="./platform-adventure/">
-                    <div class="project-card-header">
-                        <span class="project-card-icon">🎮</span>
-                        <span class="project-card-name">星光漫游</span>
-                    </div>
-                    <p class="project-card-desc">绘本风平台跳跃冒险，6 个主题世界，冲刺、滑翔、符文解谜与伙伴收集，检查点与轻松模式让探索更自在。</p>
-                    <div class="project-tags">
-                        <span class="project-tag">HTML5 Canvas</span>
-                        <span class="project-tag">JavaScript</span>
-                        <span class="project-tag">平台跳跃</span>
-                        <span class="project-tag">儿童游戏</span>
-                    </div>
-                </a>
-            </div>
-
-            <!-- Project 5: 彩虹贪吃蛇 -->
-            <div class="project-card">
-                <a href="./snake/">
-                    <div class="project-card-header">
-                        <span class="project-card-icon">🐍</span>
-                        <span class="project-card-name">彩虹贪吃蛇</span>
-                    </div>
-                    <p class="project-card-desc">经典贪吃蛇升级版，彩虹身体特效，收集水果和道具获得穿墙、护盾等超能力，难度随等级递增，支持触屏操作。</p>
-                    <div class="project-tags">
-                        <span class="project-tag">HTML5 Canvas</span>
-                        <span class="project-tag">JavaScript</span>
-                        <span class="project-tag">经典重制</span>
-                        <span class="project-tag">儿童游戏</span>
-                    </div>
-                </a>
-            </div>
-
-            <!-- Project 6: 迷宫大冒险 -->
-            <div class="project-card">
-                <a href="./maze/">
-                    <div class="project-card-header">
-                        <span class="project-card-icon">🏰</span>
-                        <span class="project-card-name">迷宫大冒险</span>
-                    </div>
-                    <p class="project-card-desc">随机生成迷宫探索游戏，迷雾系统限制视野，收集钥匙打开出口，躲避追踪怪物，8个难度递增的关卡等你挑战。</p>
-                    <div class="project-tags">
-                        <span class="project-tag">HTML5 Canvas</span>
-                        <span class="project-tag">JavaScript</span>
-                        <span class="project-tag">迷宫生成</span>
-                        <span class="project-tag">儿童游戏</span>
-                    </div>
-                </a>
-            </div>
-
-            <!-- Project 7: 节奏跑酷 -->
-            <div class="project-card">
-                <a href="./rhythm-run/">
-                    <div class="project-card-header">
-                        <span class="project-card-icon">🎵</span>
-                        <span class="project-card-name">节奏跑酷</span>
-                    </div>
-                    <p class="project-card-desc">跟着节拍跳跃的跑酷游戏！踩准时机连击得分翻倍，三种速度难度可选，霓虹视觉配合音乐节奏，挑战你的反应力。</p>
-                    <div class="project-tags">
-                        <span class="project-tag">HTML5 Canvas</span>
-                        <span class="project-tag">Web Audio</span>
-                        <span class="project-tag">节奏游戏</span>
-                        <span class="project-tag">儿童游戏</span>
-                    </div>
-                </a>
-            </div>
-
-            <!-- Project 8: 变形跑酷 -->
-            <div class="project-card">
-                <a href="./morph-run/">
-                    <div class="project-card-header">
-                        <span class="project-card-icon">🔮</span>
-                        <span class="project-card-name">变形跑酷</span>
-                    </div>
-                    <p class="project-card-desc">遇到不同障碍需要变换形态通过！变高跳过尖刺、变扁滑过横梁、变小穿过窄缝、变大撞碎木墙，考验你的反应和判断。</p>
-                    <div class="project-tags">
-                        <span class="project-tag">HTML5 Canvas</span>
-                        <span class="project-tag">JavaScript</span>
-                        <span class="project-tag">跑酷变形</span>
-                        <span class="project-tag">儿童游戏</span>
-                    </div>
-                </a>
-            </div>
-
-            <!-- Project 9: 星球弹弹乐擂台 -->
-            <div class="project-card">
-                <a href="./planet-arena/">
-                    <div class="project-card-header">
-                        <span class="project-card-icon">🪐</span>
-                        <span class="project-card-name">星球弹弹乐擂台</span>
-                    </div>
-                    <p class="project-card-desc">单人竞技对战！发射会反弹的能量球，用护盾完美反击、冲刺闪避，三局两胜挑战 5 位风格各异的 AI 擂主，还有无尽连胜模式。</p>
-                    <div class="project-tags">
-                        <span class="project-tag">HTML5 Canvas</span>
-                        <span class="project-tag">AI 对手</span>
-                        <span class="project-tag">竞技对战</span>
-                        <span class="project-tag">单人游戏</span>
-                    </div>
-                </a>
-            </div>
+        <div class="cat-bar" role="tablist" aria-label="按玩法筛选">
+            <button class="cat-btn on" data-cat="all">全部 <span>17</span></button>
+            <button class="cat-btn" data-cat="mystery">🔎 推理解谜 <span>3</span></button>
+            <button class="cat-btn" data-cat="shop">🏪 模拟经营 <span>3</span></button>
+            <button class="cat-btn" data-cat="brain">🧩 益智动脑 <span>4</span></button>
+            <button class="cat-btn" data-cat="jump">🏃 跳跃冒险 <span>3</span></button>
+            <button class="cat-btn" data-cat="action">⚡ 反应竞技 <span>4</span></button>
         </div>
+
+        <section class="cat-section" data-cat="mystery" style="--project-color: #3f5fa8;">
+            <div class="cat-head">
+                <span class="cat-icon">🔎</span>
+                <div>
+                    <h2>推理解谜 <span class="cat-count">3 个</span></h2>
+                    <p>跟着故事找线索、破谜题，需要动脑推理，适合坐下来慢慢玩</p>
+                </div>
+            </div>
+            <div class="project-grid">
+                <div class="project-card">
+                    <a href="./friday-weekly/">
+                        <div class="project-card-header">
+                            <span class="project-card-icon">📰</span>
+                            <span class="project-card-name">星期五周报</span>
+                        </div>
+                        <p class="project-card-desc">加入校报社当小记者！采访同学和街坊、出示证据追问线索，逐句核实稿子里的事实、观点和谣言，挑一个不夸张的标题，再把稿件拼成一整版报纸。四期报纸，四个谜团。</p>
+                        <div class="project-tags">
+                            <span class="project-tag">SVG</span>
+                            <span class="project-tag">调查推理</span>
+                            <span class="project-tag">媒介素养</span>
+                            <span class="project-tag">拼版解谜</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="project-card">
+                    <a href="./fog-lighthouse/">
+                        <div class="project-card-header">
+                            <span class="project-card-icon">🗼</span>
+                            <span class="project-card-name">雾港灯塔</span>
+                        </div>
+                        <p class="project-card-desc">《月光图书馆》的进阶版。姑婆出海未归，灯塔的灯熄着。破解摩尔斯电码、凯撒密信、量油、天平、逻辑推理、彩色密码锁、镜子光路和海图方位共 8 道谜题，把光照向被雾困住的船。每局题目随机变化。</p>
+                        <div class="project-tags">
+                            <span class="project-tag">SVG</span>
+                            <span class="project-tag">高难度解谜</span>
+                            <span class="project-tag">逻辑推理</span>
+                            <span class="project-tag">密码破译</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="project-card">
+                    <a href="./moonlight-library/">
+                        <div class="project-card-header">
+                            <span class="project-card-icon">🌙</span>
+                            <span class="project-card-name">月光图书馆</span>
+                        </div>
+                        <p class="project-card-desc">闭馆后被留在了图书馆！和黑猫墨墨一起穿过阅览室、绘本角和阁楼天文室，用放大镜、借书卡、木琴和望远镜解开老馆长的 6 道谜题，找到藏起来的星星书。</p>
+                        <div class="project-tags">
+                            <span class="project-tag">SVG</span>
+                            <span class="project-tag">点击解谜</span>
+                            <span class="project-tag">推理冒险</span>
+                            <span class="project-tag">儿童游戏</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="cat-section" data-cat="shop" style="--project-color: #c95a34;">
+            <div class="cat-head">
+                <span class="cat-icon">🏪</span>
+                <div>
+                    <h2>模拟经营 <span class="cat-count">3 个</span></h2>
+                    <p>当一回小店长：听懂客人的需求，算预算、做搭配、经营小店</p>
+                </div>
+            </div>
+            <div class="project-grid">
+                <div class="project-card">
+                    <a href="./thursday-toys/">
+                        <div class="project-card-header">
+                            <span class="project-card-icon">🤖</span>
+                            <span class="project-card-name">星期四玩具铺</span>
+                        </div>
+                        <p class="project-card-desc">《星期六蛋糕房》的续作，系列进阶篇。唐爷爷去参加玩具展，把玩具铺交给你七天：从订单里计算速度与方向，搭配齿轮、电机和电池，兼顾续航、噪音、预算、限量零件与幼儿安全。</p>
+                        <div class="project-tags">
+                            <span class="project-tag">动态 SVG</span>
+                            <span class="project-tag">模拟经营</span>
+                            <span class="project-tag">机械推理</span>
+                            <span class="project-tag">进阶挑战</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="project-card">
+                    <a href="./cake-house/">
+                        <div class="project-card-header">
+                            <span class="project-card-icon">🎂</span>
+                            <span class="project-card-name">星期六蛋糕房</span>
+                        </div>
+                        <p class="project-card-desc">《星期天花店》的续作。姑姑去巴黎比赛，把蛋糕房交给你七天：从客人的话里推算人数和尺寸、找出过敏原、算甜度和蜡烛数字，守住预算，还要安排每天限量的鲜果。</p>
+                        <div class="project-tags">
+                            <span class="project-tag">SVG</span>
+                            <span class="project-tag">模拟经营</span>
+                            <span class="project-tag">推理计算</span>
+                            <span class="project-tag">儿童游戏</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="project-card">
+                    <a href="./flower-shop/">
+                        <div class="project-card-header">
+                            <span class="project-card-icon">💐</span>
+                            <span class="project-card-name">星期天花店</span>
+                        </div>
+                        <p class="project-card-desc">外婆出门旅行，把花店交给你七天。读懂客人话里的心意，用花语扎一束"会说话"的花：控制预算、搭配颜色、挑包装纸和丝带。还有花语图鉴、小店装饰和自由花艺作品集。</p>
+                        <div class="project-tags">
+                            <span class="project-tag">SVG</span>
+                            <span class="project-tag">模拟经营</span>
+                            <span class="project-tag">花语推理</span>
+                            <span class="project-tag">儿童游戏</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="cat-section" data-cat="brain" style="--project-color: #6c5ce7;">
+            <div class="cat-head">
+                <span class="cat-icon">🧩</span>
+                <div>
+                    <h2>益智动脑 <span class="cat-count">4 个</span></h2>
+                    <p>一题一关，练逻辑、计算和观察力</p>
+                </div>
+            </div>
+            <div class="project-grid">
+                <div class="project-card">
+                    <a href="./sudoku/">
+                        <div class="project-card-header">
+                            <span class="project-card-icon">🔢</span>
+                            <span class="project-card-name">数独游戏</span>
+                        </div>
+                        <p class="project-card-desc">经典数独益智游戏，支持多难度级别、智能提示、笔记功能和历史记录，适合锻炼逻辑思维能力。</p>
+                        <div class="project-tags">
+                            <span class="project-tag">HTML</span>
+                            <span class="project-tag">CSS</span>
+                            <span class="project-tag">JavaScript</span>
+                            <span class="project-tag">益智游戏</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="project-card">
+                    <a href="./brain-teasers/">
+                        <div class="project-card-header">
+                            <span class="project-card-icon">🧠</span>
+                            <span class="project-card-name">智力大闯关</span>
+                        </div>
+                        <p class="project-card-desc">趣味脑筋急转弯闯关游戏，包含多套精选题库，涵盖逻辑推理、数学思维、脑筋急转弯等多种题型，适合亲子互动。</p>
+                        <div class="project-tags">
+                            <span class="project-tag">HTML</span>
+                            <span class="project-tag">JavaScript</span>
+                            <span class="project-tag">脑筋急转弯</span>
+                            <span class="project-tag">亲子教育</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="project-card">
+                    <a href="./yuanxiao/">
+                        <div class="project-card-header">
+                            <span class="project-card-icon">🏮</span>
+                            <span class="project-card-name">元宵合合</span>
+                        </div>
+                        <p class="project-card-desc">灯会小锅里的合成游戏。用筷子放下元宵，相同口味碰到一起就变成下一味，连消加分；做出客人想吃的口味还有心意奖励，两颗桂花元宵相遇会开出一场圆满。</p>
+                        <div class="project-tags">
+                            <span class="project-tag">HTML5 Canvas</span>
+                            <span class="project-tag">Web Audio</span>
+                            <span class="project-tag">合成消除</span>
+                            <span class="project-tag">儿童游戏</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="project-card">
+                    <a href="./maze/">
+                        <div class="project-card-header">
+                            <span class="project-card-icon">🏰</span>
+                            <span class="project-card-name">迷宫大冒险</span>
+                        </div>
+                        <p class="project-card-desc">随机生成迷宫探索游戏，迷雾系统限制视野，收集钥匙打开出口，躲避追踪怪物，8个难度递增的关卡等你挑战。</p>
+                        <div class="project-tags">
+                            <span class="project-tag">HTML5 Canvas</span>
+                            <span class="project-tag">JavaScript</span>
+                            <span class="project-tag">迷宫生成</span>
+                            <span class="project-tag">儿童游戏</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="cat-section" data-cat="jump" style="--project-color: #1f8f6b;">
+            <div class="cat-head">
+                <span class="cat-icon">🏃</span>
+                <div>
+                    <h2>跳跃冒险 <span class="cat-count">3 个</span></h2>
+                    <p>操控角色闯关：跳跃、冲刺、收集，一关比一关远</p>
+                </div>
+            </div>
+            <div class="project-grid">
+                <div class="project-card">
+                    <a href="./platform-adventure/">
+                        <div class="project-card-header">
+                            <span class="project-card-icon">🎮</span>
+                            <span class="project-card-name">星光漫游</span>
+                        </div>
+                        <p class="project-card-desc">绘本风平台跳跃冒险，6 个主题世界，冲刺、滑翔、符文解谜与伙伴收集，检查点与轻松模式让探索更自在。</p>
+                        <div class="project-tags">
+                            <span class="project-tag">HTML5 Canvas</span>
+                            <span class="project-tag">JavaScript</span>
+                            <span class="project-tag">平台跳跃</span>
+                            <span class="project-tag">儿童游戏</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="project-card">
+                    <a href="./starlight-adventure/">
+                        <div class="project-card-header">
+                            <span class="project-card-icon">✨</span>
+                            <span class="project-card-name">星光冒险</span>
+                        </div>
+                        <p class="project-card-desc">冒险跳跳的全新版。露娜在六座关卡里跳跃、二段跳、冲刺和墙跳，踩扁圆圆，把星星送回家。有灯笼存档、音乐和触屏按键。</p>
+                        <div class="project-tags">
+                            <span class="project-tag">HTML5 Canvas</span>
+                            <span class="project-tag">JavaScript</span>
+                            <span class="project-tag">平台跳跃</span>
+                            <span class="project-tag">儿童游戏</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="project-card">
+                    <a href="./sky-bounce/">
+                        <div class="project-card-header">
+                            <span class="project-card-icon">☁️</span>
+                            <span class="project-card-name">云朵蹦蹦</span>
+                        </div>
+                        <p class="project-card-desc">治愈系竖版向上弹跳游戏！选一只软萌小动物踩着果冻云与泡泡云一路冲上晴空、晚霞、极光与银河，收集星糖解锁新伙伴，支持连击八音盒音效与触屏操作。</p>
+                        <div class="project-tags">
+                            <span class="project-tag">HTML5 Canvas</span>
+                            <span class="project-tag">Web Audio</span>
+                            <span class="project-tag">云端弹跳</span>
+                            <span class="project-tag">儿童游戏</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="cat-section" data-cat="action" style="--project-color: #c8325f;">
+            <div class="cat-head">
+                <span class="cat-icon">⚡</span>
+                <div>
+                    <h2>反应竞技 <span class="cat-count">4 个</span></h2>
+                    <p>拼手速和反应，节奏越来越快</p>
+                </div>
+            </div>
+            <div class="project-grid">
+                <div class="project-card">
+                    <a href="./rhythm-run/">
+                        <div class="project-card-header">
+                            <span class="project-card-icon">🎵</span>
+                            <span class="project-card-name">节奏跑酷</span>
+                        </div>
+                        <p class="project-card-desc">跟着节拍跳跃的跑酷游戏！踩准时机连击得分翻倍，三种速度难度可选，霓虹视觉配合音乐节奏，挑战你的反应力。</p>
+                        <div class="project-tags">
+                            <span class="project-tag">HTML5 Canvas</span>
+                            <span class="project-tag">Web Audio</span>
+                            <span class="project-tag">节奏游戏</span>
+                            <span class="project-tag">儿童游戏</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="project-card">
+                    <a href="./morph-run/">
+                        <div class="project-card-header">
+                            <span class="project-card-icon">🔮</span>
+                            <span class="project-card-name">变形跑酷</span>
+                        </div>
+                        <p class="project-card-desc">遇到不同障碍需要变换形态通过！变高跳过尖刺、变扁滑过横梁、变小穿过窄缝、变大撞碎木墙，考验你的反应和判断。</p>
+                        <div class="project-tags">
+                            <span class="project-tag">HTML5 Canvas</span>
+                            <span class="project-tag">JavaScript</span>
+                            <span class="project-tag">跑酷变形</span>
+                            <span class="project-tag">儿童游戏</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="project-card">
+                    <a href="./snake/">
+                        <div class="project-card-header">
+                            <span class="project-card-icon">🐍</span>
+                            <span class="project-card-name">彩虹贪吃蛇</span>
+                        </div>
+                        <p class="project-card-desc">经典贪吃蛇升级版，彩虹身体特效，收集水果和道具获得穿墙、护盾等超能力，难度随等级递增，支持触屏操作。</p>
+                        <div class="project-tags">
+                            <span class="project-tag">HTML5 Canvas</span>
+                            <span class="project-tag">JavaScript</span>
+                            <span class="project-tag">经典重制</span>
+                            <span class="project-tag">儿童游戏</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="project-card">
+                    <a href="./planet-arena/">
+                        <div class="project-card-header">
+                            <span class="project-card-icon">🪐</span>
+                            <span class="project-card-name">星球弹弹乐擂台</span>
+                        </div>
+                        <p class="project-card-desc">单人竞技对战！发射会反弹的能量球，用护盾完美反击、冲刺闪避，三局两胜挑战 5 位风格各异的 AI 擂主，还有无尽连胜模式。</p>
+                        <div class="project-tags">
+                            <span class="project-tag">HTML5 Canvas</span>
+                            <span class="project-tag">AI 对手</span>
+                            <span class="project-tag">竞技对战</span>
+                            <span class="project-tag">单人游戏</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
 
     </main>
 
     <footer>
         <p>© 2026 ZZBased | <a href="../">返回首页</a> | Powered by <a href="https://github.com/zzbased2/efficiency" target="_blank">daily-arxiv</a></p>
     </footer>
+    <script>
+        (function () {
+            var btns = document.querySelectorAll('.cat-btn');
+            var secs = document.querySelectorAll('.cat-section');
+            function pick(cat) {
+                btns.forEach(function (b) { b.classList.toggle('on', b.dataset.cat === cat); });
+                secs.forEach(function (sec) { sec.hidden = cat !== 'all' && sec.dataset.cat !== cat; });
+            }
+            btns.forEach(function (b) {
+                b.addEventListener('click', function () {
+                    pick(b.dataset.cat);
+                    history.replaceState(null, '', b.dataset.cat === 'all' ? location.pathname : '#' + b.dataset.cat);
+                });
+            });
+            var h = location.hash.slice(1);
+            if (h && document.querySelector('.cat-section[data-cat="' + h + '"]')) pick(h);
+            window.addEventListener('hashchange', function () {
+                var k = location.hash.slice(1);
+                pick(k && document.querySelector('.cat-section[data-cat="' + k + '"]') ? k : 'all');
+            });
+        })();
+    </script>
 </body>
 </html>

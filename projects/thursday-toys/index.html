@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#edf7f3">
+<meta name="description" content="星期四玩具铺：《星期六蛋糕房》的续作。读懂客人的机械谜题，计算齿轮转速、方向、续航和噪音，做出安全又好玩的玩具。">
+<title>星期四玩具铺 · 会动脑筋的小机器</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+<style>
+  :root { --bg:#edf7f3; --paper:#fffefa; --ink:#294b4b; --soft:#6f8985; --line:#d8e9e2; --main:#ef8b62; --main-d:#c96142; --teal:#55b8aa; --teal-d:#338f83; --yellow:#f5cc65; --shadow:0 7px 24px rgba(43,92,83,.12); --r:18px; }
+  * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+  html,body { min-height:100%; }
+  body { background:radial-gradient(circle at 4% 0%,#fff0cf 0,transparent 37%),radial-gradient(circle at 100% 100%,#dceaf9 0,transparent 43%),var(--bg); color:var(--ink); font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif; font-size:15px; line-height:1.6; }
+  button,input { font:inherit; } button { color:inherit; cursor:pointer; border:0; background:none; }
+  .screen { display:none; min-height:100vh; padding:18px; animation:fade .3s ease; } .screen.active { display:block; }
+  @keyframes fade { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
+  .btn { background:var(--paper); border:2px solid var(--line); border-radius:999px; padding:9px 18px; font-weight:700; box-shadow:0 3px 0 var(--line); transition:transform .1s; }
+  .btn:active { transform:translateY(2px); box-shadow:0 1px 0 var(--line); }
+  .btn.primary { background:var(--main); border-color:var(--main-d); color:#fff; box-shadow:0 3px 0 var(--main-d); }
+  .btn.mint { background:var(--teal); border-color:var(--teal-d); color:#fff; box-shadow:0 3px 0 var(--teal-d); }
+  .btn.small { padding:5px 12px; font-size:13px; } .btn:disabled { opacity:.45; cursor:not-allowed; }
+  .link { color:var(--soft); text-decoration:underline; font-size:13px; }
+  .icon-btn { min-width:38px; height:38px; padding:0 10px; border-radius:999px; background:var(--paper); border:2px solid var(--line); font-weight:700; white-space:nowrap; }
+  #scr-title.active { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:11px; text-align:center; }
+  .scene-wrap { width:min(560px,100%); border-radius:24px; overflow:hidden; box-shadow:var(--shadow); background:#fff; }
+  .scene-svg { display:block; width:100%; height:auto; }
+  h1 { font-size:clamp(30px,6vw,45px); color:var(--teal-d); letter-spacing:4px; text-shadow:2px 2px 0 #fff; }
+  .tagline { color:var(--soft); } .challenge { display:inline-block; background:#fff3d6; color:#8c681b; border-radius:999px; padding:2px 12px; font-size:13px; font-weight:700; }
+  .menu { display:grid; grid-template-columns:repeat(2,minmax(140px,1fr)); gap:10px; width:min(420px,100%); }
+  .menu .btn.primary { grid-column:1/-1; font-size:18px; padding:12px; }
+  .title-foot { display:flex; gap:13px; align-items:center; justify-content:center; flex-wrap:wrap; color:var(--soft); font-size:13px; }
+  #scr-story.active { display:flex; align-items:center; justify-content:center; }
+  .letter { width:min(570px,100%); background:var(--paper); border-radius:22px; padding:28px 26px 22px; box-shadow:var(--shadow); border:2px dashed #b8d9cf; position:relative; }
+  .letter .stamp { position:absolute; right:18px; top:-18px; font-size:40px; transform:rotate(9deg); }
+  .letter .from { color:var(--teal-d); font-weight:700; margin-bottom:8px; } .letter p { font-size:17px; min-height:90px; white-space:pre-line; }
+  .letter .actions { display:flex; justify-content:space-between; align-items:center; margin-top:16px; gap:10px; }
+  .dots { display:flex; gap:6px; } .dots i { width:8px; height:8px; border-radius:50%; background:var(--line); } .dots i.on { background:var(--main); }
+  .name-input { width:100%; margin-top:12px; padding:11px 15px; border-radius:14px; border:2px solid var(--line); font-size:18px; text-align:center; color:var(--ink); background:#fff; outline:none; }
+  .name-input:focus { border-color:var(--teal); }
+  .topbar { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:0 auto 14px; max-width:1320px; }
+  .topbar .title { font-weight:700; font-size:18px; color:var(--teal-d); margin-right:auto; }
+  .pill { background:var(--paper); border:2px solid var(--line); border-radius:999px; padding:4px 11px; font-weight:650; font-size:14px; white-space:nowrap; display:inline-flex; align-items:center; gap:4px; }
+  .pill.warn { border-color:#eaa4a0; color:#b44e4e; background:#fff2f0; }
+  .layout { display:grid; grid-template-columns:300px minmax(330px,1fr) 390px; gap:16px; align-items:start; max-width:1320px; margin:auto; }
+  .panel { background:var(--paper); border-radius:var(--r); box-shadow:var(--shadow); padding:16px; border:1px solid #e3eee9; }
+  .panel h3 { font-size:15px; color:var(--soft); margin-bottom:10px; }
+  .who { display:flex; gap:12px; align-items:center; margin-bottom:12px; } .avatar { width:62px; height:62px; border-radius:50%; background:#e7f5ef; display:grid; place-items:center; font-size:36px; flex-shrink:0; border:3px solid #fff; box-shadow:0 0 0 2px #cfe5dc; }
+  .avatar.bounce { animation:bounce .6s ease; } @keyframes bounce { 30%{transform:translateY(-8px)} 60%{transform:translateY(2px)} }
+  .who b { font-size:17px; display:block; } .who small { color:var(--soft); }
+  .bubble { background:#edf7f3; border-radius:16px; padding:14px; position:relative; font-size:15.5px; }
+  .bubble:before { content:""; position:absolute; top:-9px; left:24px; border:9px solid transparent; border-top:0; border-bottom-color:#edf7f3; }
+  .facts { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; } .fact { background:#fff3d6; color:#85651d; border-radius:10px; padding:3px 10px; font-size:13px; }
+  .hintbox { margin-top:12px; background:#eef8f5; border:2px dashed var(--teal); border-radius:14px; padding:10px 12px; font-size:14px; display:none; } .hintbox.show { display:block; animation:fade .3s; }
+  .hint-row { display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; }
+  .stage { text-align:center; position:sticky; top:10px; }
+  .toy-box { width:100%; max-width:390px; margin:auto; border-radius:16px; background:linear-gradient(#f6fbf8,#edf5f2); overflow:hidden; }
+  .toy-box.pop { animation:pop .4s ease; } @keyframes pop { 40%{transform:scale(1.035) rotate(-1deg)} 70%{transform:scale(.99)} }
+  .toy-svg { display:block; width:100%; height:auto; } .toy-empty { fill:#79938e; font:15px sans-serif; }
+  .wheel { transform-box:fill-box; transform-origin:center; animation:spin var(--spin,1.2s) linear infinite; animation-direction:var(--spin-dir,normal); }
+  @keyframes spin { to{transform:rotate(360deg)} }
+  .metrics { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; margin:9px 0; }
+  .metric { background:#f4f8f6; border:2px solid var(--line); border-radius:12px; padding:5px 8px; text-align:left; line-height:1.3; }
+  .metric small { display:block; color:var(--soft); font-size:11px; } .metric b { font-size:15px; }
+  .metric.warn { border-color:#eaa4a0; background:#fff2f0; color:#a94444; }
+  .formula { color:var(--soft); font-size:12px; margin:5px 0 9px; }
+  .stage-actions { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; } .stage-actions .primary { padding:10px 25px; font-size:16px; }
+  .tabs { display:grid; grid-template-columns:repeat(5,1fr); gap:4px; margin-bottom:10px; }
+  .tab { border:2px solid var(--line); border-radius:11px; padding:5px 1px; font-size:12.5px; font-weight:700; background:#fff; } .tab.on { border-color:var(--main); background:var(--main); color:#fff; }
+  .shelf-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .card { position:relative; background:#fff; border:2px solid var(--line); border-radius:14px; padding:7px 3px 6px; text-align:center; line-height:1.3; min-height:126px; transition:transform .12s,border-color .12s; }
+  .card:hover { transform:translateY(-2px); border-color:#aacfc4; } .card.on { border-color:var(--main); box-shadow:0 0 0 3px #ffe1d3; background:#fff9f5; } .card.off { opacity:.42; } .card.locked { opacity:.45; pointer-events:none; }
+  .card .nm { display:block; font-size:12.5px; font-weight:700; min-height:32px; } .card .meta { display:block; font-size:11px; color:var(--soft); margin-top:2px; }
+  .card .stock { position:absolute; top:3px; left:3px; font-size:10px; background:#fff0d6; color:#8b6515; border-radius:7px; padding:1px 4px; font-weight:700; }
+  .card .info { position:absolute; top:3px; right:3px; width:21px; height:21px; border-radius:50%; background:#e9f3f8; color:#3e7188; font-size:12px; font-weight:700; }
+  .legend { font-size:12px; color:var(--soft); margin-top:10px; line-height:1.7; }
+  .page { max-width:1050px; margin:auto; } .tables { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:12px; margin-bottom:14px; }
+  .tcard,.quick { background:var(--paper); border-radius:16px; padding:14px; box-shadow:var(--shadow); } .tcard h3 { font-size:15px; color:var(--teal-d); margin-bottom:6px; }
+  .tcard table { width:100%; border-collapse:collapse; font-size:13.5px; } .tcard td { padding:4px 5px; border-bottom:1px dashed var(--line); vertical-align:top; }
+  .book-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px; } .book-card { background:var(--paper); border-radius:16px; padding:12px; box-shadow:var(--shadow); display:flex; gap:10px; cursor:pointer; }
+  .book-card .tx b { font-size:15px; } .book-card .tx p { font-size:12.5px; color:var(--soft); }
+  .tag { display:inline-block; background:#eaf5f1; color:#357b70; border-radius:8px; padding:0 7px; font-size:12px; margin:2px 3px 2px 0; } .section-title { font-size:16px; color:var(--teal-d); margin:18px 0 8px; }
+  .decor-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px; margin-top:14px; } .decor-card { background:var(--paper); border-radius:16px; padding:14px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:6px; }
+  .decor-card .ic { font-size:30px; } .decor-card p { font-size:13px; color:var(--soft); flex:1; }
+  .gal-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:12px; } .gal-card { background:var(--paper); border-radius:16px; padding:10px; box-shadow:var(--shadow); text-align:center; } .gal-card b { display:block; } .gal-card small { color:var(--soft); }
+  .empty-tip { text-align:center; color:var(--soft); padding:50px 10px; background:var(--paper); border-radius:16px; }
+  .modal { position:fixed; inset:0; background:rgba(33,67,62,.4); display:none; align-items:center; justify-content:center; z-index:50; padding:14px; }
+  .modal.show { display:flex; } .modal-card { background:var(--paper); border-radius:22px; width:min(550px,100%); max-height:92vh; overflow:auto; padding:22px; box-shadow:0 20px 60px #173a3444; animation:fade .3s; }
+  .modal-card h2 { color:var(--teal-d); font-size:20px; margin-bottom:8px; } .modal-card .sub { color:var(--soft); font-size:14px; }
+  .hearts { font-size:32px; letter-spacing:4px; text-align:center; margin:6px 0; } .hearts span { display:inline-block; animation:heart .5s backwards; } @keyframes heart { from{transform:scale(0)} 70%{transform:scale(1.3)} }
+  .checks { list-style:none; margin:10px 0; } .checks li { padding:7px 10px; border-radius:10px; margin-bottom:5px; font-size:14px; background:#f1f8f5; } .checks li.no { background:#fff2ef; } .checks li.bonus { background:#fff8e5; } .checks li.fatal { background:#ffe2df; font-weight:700; }
+  .money-line { text-align:center; font-weight:700; color:#886719; margin:8px 0; } .modal-actions { display:flex; gap:8px; justify-content:center; margin-top:14px; flex-wrap:wrap; }
+  .memo-list { list-style:none; display:flex; flex-direction:column; gap:6px; margin:10px 0; } .memo-list li { background:#f0f7f4; border-radius:12px; padding:8px 12px; display:flex; gap:10px; align-items:center; font-size:14px; }
+  .memo-list li.done { opacity:.5; text-decoration:line-through; } .memo-list li.now { box-shadow:0 0 0 2px var(--main); } .memo-list .av { font-size:22px; }
+  .stock-row { display:flex; gap:7px; justify-content:center; flex-wrap:wrap; } .stock-row span { background:#fff; border:2px solid var(--line); border-radius:11px; padding:4px 10px; font-weight:700; font-size:13px; }
+  .toast { position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(20px); background:#294b4b; color:#fff; padding:9px 18px; border-radius:999px; font-size:14px; opacity:0; transition:.3s; z-index:60; pointer-events:none; max-width:92vw; text-align:center; } .toast.show { opacity:1; transform:translateX(-50%); }
+  .confetti { position:fixed; top:-20px; font-size:20px; pointer-events:none; z-index:70; animation:fall linear forwards; } @keyframes fall { to{transform:translateY(110vh) rotate(540deg);opacity:.7} }
+  .mini-bar { display:none; }
+  @media(max-width:1160px) { .layout{grid-template-columns:1fr 1fr}.customer{grid-column:1/-1} }
+  @media(max-width:740px) { .screen{padding:12px} #scr-shop{padding-bottom:76px}.layout{grid-template-columns:1fr}.stage{position:static}.toy-box{max-width:330px}.card{min-height:120px} #scr-shop.active .mini-bar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;align-items:center;gap:8px;background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:6px 6px 6px 15px;box-shadow:var(--shadow);font-weight:650;font-size:13px}.mini-bar span{flex:1}.lbl{display:none} }
+  @media(prefers-reduced-motion:reduce) { *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important} }
+</style>
+</head>
+<body>
+<section id="scr-title" class="screen active">
+  <div class="scene-wrap" id="titleScene"></div>
+  <h1>星期四玩具铺</h1>
+  <p class="tagline">算出速度、方向与续航，让心愿动起来</p>
+  <span class="challenge">系列进阶篇 · 机械推理 · 七天故事</span>
+  <div class="menu">
+    <button class="btn primary" id="btnPlay">开门营业</button>
+    <button class="btn" id="btnFree">🔧 自由发明</button>
+    <button class="btn" id="btnBook">📖 机械手册</button>
+    <button class="btn" id="btnDecor">🏠 装饰小店</button>
+    <button class="btn" id="btnGallery">🖼️ 发明作品集</button>
+  </div>
+  <div class="title-foot"><span id="titleStatus"></span><button class="icon-btn" id="btnSound" title="声音开关">🔊</button><button class="link" id="btnReset">从头开始</button></div>
+</section>
+<section id="scr-story" class="screen"><div class="letter"><div class="stamp">📮</div><div class="from" id="storyFrom"></div><p id="storyText"></p><div id="storyExtra"></div><div class="actions"><div class="dots" id="storyDots"></div><button class="btn primary" id="storyNext">下一页</button></div></div></section>
+<section id="scr-shop" class="screen">
+  <div class="topbar"><button class="icon-btn" id="shopBack" title="回到门口">🏠</button><span class="title" id="shopTitle"></span><span class="pill" id="shopProgress"></span><button class="icon-btn" id="btnMemo" title="今日预订本">📅<span class="lbl"> 预订本</span></button><span class="pill">🪙 <b id="coinNum">0</b></span><span class="pill">💗 <b id="heartNum">0</b></span></div>
+  <div class="layout">
+    <div class="panel customer" id="customerPanel"></div>
+    <div class="panel stage" id="stagePanel">
+      <div class="toy-box" id="toyBox"></div>
+      <div class="metrics" id="metrics"></div>
+      <div class="formula">速度 = 动力转速 × 齿轮比 × 每转距离 ÷ 60</div>
+      <div class="stage-actions"><button class="btn small" id="btnClear">拆散重装</button><button class="btn primary" id="btnDeliver">🤖 启动并交付</button></div>
+    </div>
+    <div class="panel shelf"><h3>零件架 · 每类选一件</h3><div class="tabs" id="tabs"></div><div class="shelf-grid" id="shelf"></div><div class="legend">外啮合齿轮会反转，皮带传动不反转。带“细小”标记的零件不适合三岁以下儿童。每天带数字的是限量零件。</div></div>
+  </div>
+  <div class="mini-bar"><span id="miniText"></span><button class="btn small primary" id="miniGo">看玩具 ↑</button></div>
+</section>
+<section id="scr-book" class="screen"><div class="page"><div class="topbar"><button class="icon-btn" data-back>🏠</button><span class="title">📖 机械手册</span><span class="pill" id="bookCount"></span></div><div class="tables" id="bookTables"></div><div id="bookItems"></div></div></section>
+<section id="scr-decor" class="screen"><div class="page"><div class="topbar"><button class="icon-btn" data-back>🏠</button><span class="title">🏠 装饰小店</span><span class="pill">🪙 <b id="decorCoins">0</b></span></div><div class="scene-wrap" id="decorScene" style="margin:auto"></div><p style="text-align:center;color:var(--soft);font-size:13px;margin-top:8px">每摆出一件装饰，满分订单的小费 +1</p><div class="decor-grid" id="decorGrid"></div></div></section>
+<section id="scr-gallery" class="screen"><div class="page"><div class="topbar"><button class="icon-btn" data-back>🏠</button><span class="title">🖼️ 发明作品集</span><span class="pill" id="galCount"></span></div><div class="gal-grid" id="galGrid"></div></div></section>
+<div class="modal" id="modal"><div class="modal-card" id="modalCard"></div></div><div class="toast" id="toast"></div>
+<script src="js/data.js"></script><script src="js/rules.js"></script><script src="js/art.js"></script><script src="js/game.js"></script>
+</body>
+</html>
