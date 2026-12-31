@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1734"><title>昨天的我，明天见 · 时空解谜</title>
+<link rel="icon" href="art/xiaoman.webp"><link rel="stylesheet" href="style.css">
+<style>
+body:has(.warp) #motes i{animation:upstream 1s ease-out both}
+@keyframes upstream{from{transform:translateY(30vh) scaleY(4);opacity:0}45%{opacity:1}to{transform:translateY(-20vh);opacity:0}}
+@media(max-width:540px){
+ h1{width:min(62vw,35svh)}
+ #game{padding-bottom:8px}
+ #scene{margin:11px 0 15px}
+ #guide{line-height:1.45}
+ #studio{padding:7px 0;margin:7px 0 3px}
+ #edit{margin-top:7px}
+ aside{padding:9px 12px 6px}
+ #stage,#status{margin-bottom:5px}
+ #floor{width:min(100%,calc(36svh * var(--cols) / var(--rows)))}
+ #seek{margin:1px 0}
+ #status{gap:3px}
+ #status span{font-size:11px;padding:3px 6px}
+}
+</style>
+</head>
+<body>
+<div id="sky"></div><div id="motes" aria-hidden="true"></div>
+<header><button id="back" data-do="back"></button><div class="tools"><button data-do="help" aria-label="玩法说明" title="玩法说明"></button><button data-do="audio" aria-label="音乐与音效" title="音乐与音效"></button></div></header>
+<main id="home">
+ <section class="mast">
+  <div class="kicker"><i></i>一 场 时 空 解 谜 冒 险<i></i></div>
+  <h1><img src="art/title.webp" alt="昨天的我，明天见"></h1>
+  <nav>
+   <button class="primary start" data-do="start"></button>
+   <div class="pair"><button data-do="chapters"></button><button data-do="letters"></button></div>
+  </nav>
+ </section>
+ <footer><span id="save"></span><span id="total"></span></footer>
+</main>
+<main id="atlas" hidden></main>
+<main id="game" hidden>
+ <section id="stage">
+  <div id="levelHead"></div>
+  <div id="scene"><div id="floor"></div></div>
+  <div id="status" aria-live="polite"></div>
+ </section>
+ <aside>
+  <div class="between"><b id="count"></b><button data-do="hint" class="small"></button></div>
+  <div id="guide"></div>
+  <div id="controls">
+   <div id="pad"><button data-op="U" aria-label="上"></button><button data-op="L" aria-label="左"></button><button data-op="W">等待</button><button data-op="R" aria-label="右"></button><button data-op="D" aria-label="下"></button></div>
+   <div class="actions"><button data-do="rewind" class="primary"></button><button data-do="undo"></button><button data-do="reset"></button></div>
+  </div>
+  <div id="studio">
+   <div class="between"><b>时间线</b><div><button data-do="speed" class="small">1×</button><button data-do="play" class="small"></button></div></div>
+   <input type="range" aria-label="查看时间线" id="seek" min="0" max="1" value="0">
+   <div id="tapes"></div><div id="edit"></div>
+  </div>
+  <div class="between bottom"><button data-do="rules"></button><button data-do="targets"></button></div>
+ </aside>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog><div id="toast" role="status"></div>
+<script src="clock.js"></script><script src="levels.js"></script><script src="art.js"></script><script src="game.js"></script>
+</body></html>
