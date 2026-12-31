@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102e45">
+<title>风之群岛 · 航海卡牌冒险</title>
+<link rel="icon" href="art/ship.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="game">
+  <header id="bar"></header>
+  <section id="ocean" aria-label="群岛航线">
+    <div id="water"></div><div id="sparkles"></div>
+    <div id="chart"><svg xmlns="http://www.w3.org/2000/svg" id="routes" aria-hidden="true"></svg><div id="land"></div><div id="ship"><img src="art/ship.webp" alt="我的帆船"></div></div>
+    <div id="quest"></div><div id="wind"></div>
+    <div id="message" role="status"></div>
+  </section>
+  <section id="desk" aria-label="航行准备">
+    <div id="captain"></div><div id="hand"></div><div id="helm"></div>
+  </section>
+</main>
+<dialog id="modal" aria-labelledby="heading"></dialog>
+<script src="voyage.js"></script>
+<script src="icons.js"></script>
+<script src="play.js"></script>
+</body>
+</html>
